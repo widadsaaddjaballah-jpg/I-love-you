@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>أنا آسفة ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:ital@1&display=swap');
+
+        :root {
+            --primary-pink: #ffafbd;
+            --deep-red: #ff385c;
+            --glow-color: #fff0f3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-pink), #ffc3a0);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #4a4a4a;
+        }
+
+        /* --- التأثيرات الحركية --- */
+        @keyframes heartPulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 5px var(--deep-red)); }
+            50% { transform: scale(1.2); filter: drop-shadow(0 0 20px var(--deep-red)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 5px var(--deep-red)); }
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes screenShake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            100% { transform: translate(1px, 1px) rotate(0deg); }
+        }
+
+        /* --- الحاويات والصفحات --- */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 450px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2 { color: var(--deep-red); margin-bottom: 20px; font-family: 'Amiri', serif; }
+        p { font-size: 1.2rem; line-height: 1.6; margin-bottom: 25px; }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            background: var(--deep-red);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 56, 92, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        button:active { transform: scale(0.9); }
+
+        .btn-no {
+            background: #888;
+            position: absolute;
+            z-index: 100;
+        }
+
+        .main-heart {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: heartPulse 1.5s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        /* --- مطر القلوب --- */
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: floating linear forwards;
+            color: var(--deep-red);
+        }
+
+        #music-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .gift-box {
+            font-size: 80px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+            transition: transform 0.5s;
+        }
+
+        .gift-box.open { transform: scale(1.5) rotate(360deg); opacity: 0; }
+    </style>
+</head>
+<body onclick="initAudio()">
+
+    <div id="music-toggle" onclick="toggleMusic(event)">🎵</div>
+
+    <!-- الروابط الصوتية: استبدلي الرابط أدناه بملفك الصوتي -->
+    <!-- يمكنك وضع ملفك المسمى (1 mai à 15.07.aac) في نفس المجلد وتغيير الرابط -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="voiceMessage">
+        <source src="1 mai à 15.07.aac" type="audio/aac">
+    </audio>
+
+    <div class="container">
+        <!-- الصفحة 1 -->
+        <div id="page1" class="page active">
+            <div class="main-heart">❤️</div>
+            <h1>قبل ما تكمل…</h1>
+            <p>عندي سؤال صغير 😌<br>هل مازلت تحبني؟ ❤️</p>
+            <div class="btn-group">
+                <button onclick="nextPage(1)">نعم ❤️</button>
+                <button class="btn-no" id="no1">لا 💔</button>
+            </div>
+        </div>
+
+        <!-- الصفحة 2 -->
+        <div id="page2" class="page">
+            <h2>أوه… كنت عارفة 😌💖</h2>
+            <p>بس هذا ما يمنع إني نكدت عليك شوية… صح؟</p>
+            <button onclick="nextPage(2)" style="animation: bounce 2s infinite;">كملي…</button>
+        </div>
+
+        <!-- الصفحة 3 -->
+        <div id="page3" class="page">
+            <p id="typewriter1"></p>
+            <button id="btn3" style="display:none" onclick="nextPage(3)">طيب وبعدين؟</button>
+        </div>
+
+        <!-- الصفحة 4 -->
+        <div id="page4" class="page">
+            <p>بعيد عن المزاح…<br>أنا آسفة من قلبي 💔</p>
+            <p>مو لأنك زعلت بس… بل لأنك إنسان غالي عليّ وما أحب أكون سبب في تعبك أبدًا…</p>
+            <button onclick="nextPage(4)">اقرأ أكثر…</button>
+        </div>
+
+        <!-- الصفحة 5 -->
+        <div id="page5" class="page">
+            <h2>أنت مو شخص عادي في حياتي…</h2>
+            <p>أنت راحتي، وضحكتي، وهدوئي ❤️ ولما تزعل… أنا أتعب أكثر منك… حتى لو ما بينت…</p>
+            <button onclick="nextPage(5)">سر صغير…</button>
+        </div>
+
+        <!-- الصفحة 6 -->
+        <div id="page6" class="page">
+            <p>بس برضو… اعترف بشيء مهم 😌</p>
+            <p>أنا أحيانًا أنكد عشان أبي اهتمامك كله لي 😏💖<br>(يعني باختصار: أنا غيورة عليك شوي… كثير… مرة 😂)</p>
+            <button onclick="nextPage(6)">آخر شيء…</button>
+        </div>
+
+        <!-- الصفحة 7 -->
+        <div id="page7" class="page">
+            <p>اسمعني زين…<br>أنا ما أبي أخسرك أبدًا… لا بسبب نكد، ولا زعل، ولا أي شيء تافه.</p>
+            <p>إذا زعلتك… سامحني ❤️ أنا أحبك بطريقة يمكن ما أشرحها… بس أحسها في كل تفصيلة فيني.</p>
+            <button onclick="nextPage(7)">كملي…</button>
+        </div>
+
+        <!-- الصفحة النهائية -->
+        <div id="page8" class="page">
+            <h2>هل تسامحني؟ 🥺💖</h2>
+            <div class="btn-group">
+                <button onclick="finalForgive()">نعم ❤️</button>
+                <button class="btn-no" id="no2">لا 😏</button>
+            </div>
+            <div id="finalPart" style="display:none">
+                <p style="margin-top:20px;">كنت عارفة إن قلبك كبير 😭❤️<br>أحبك أكثر من كل النكد اللي سويته 😂💖</p>
+                <div class="gift-box" onclick="openGift()">🎁</div>
+                <p id="giftText" style="display:none">أنا آسفة… وأحبك مرة ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let musicStarted = false;
+
+        function initAudio() {
+            if (!musicStarted) {
+                document.getElementById('bgMusic').play();
+                musicStarted = true;
+            }
+        }
+
+        function toggleMusic(e) {
+            e.stopPropagation();
+            const m = document.getElementById('bgMusic');
+            const btn = document.getElementById('music-toggle');
+            if (m.paused) { m.play(); btn.innerText = "🎵"; }
+            else { m.pause(); btn.innerText = "🔇"; }
+        }
+
+        function nextPage(current) {
+            vibrate(50);
+            document.getElementById(`page${current}`).classList.remove('active');
+            const next = document.getElementById(`page${current + 1}`);
+            next.classList.add('active');
+
+            if (current === 1) {
+                document.body.style.animation = "screenShake 0.5s";
+                setTimeout(() => document.body.style.animation = "", 500);
+                explodeHearts();
+            }
+
+            if (current === 2) {
+                typeWriter("طيب خليني أكون صريحة…\nأنا فعلًا نكدت عليك 😔\nويمكن زعلتك بدون ما أحس…\n(بس بيني وبينك… أنا دلع مو نكد 😏💅)", "typewriter1", () => {
+                    document.getElementById('btn3').style.display = "inline-block";
+                });
+            }
+        }
+
+        // --- زر "لا" الهارب ---
+        function setupEscape(id) {
+            const btn = document.getElementById(id);
+            const move = () => {
+                const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+                const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+                btn.style.left = x + 'px';
+                btn.style.top = y + 'px';
+                btn.style.position = 'fixed';
+            };
+            btn.addEventListener('touchstart', (e) => { e.preventDefault(); move(); });
+            btn.addEventListener('mouseover', move);
+        }
+        setupEscape('no1');
+        setupEscape('no2');
+
+        // --- التأثيرات ---
+        function vibrate(ms) {
+            if (navigator.vibrate) navigator.vibrate(ms);
+        }
+
+        function createHeart() {
+            const h = document.createElement('div');
+            h.classList.add('heart-particle');
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            h.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 5000);
+        }
+        setInterval(createHeart, 400);
+
+        function explodeHearts() {
+            for(let i=0; i<30; i++) setTimeout(createHeart, i*50);
+        }
+
+        function typeWriter(text, id, callback) {
+            let i = 0;
+            const el = document.getElementById(id);
+            function type() {
+                if (i < text.length) {
+                    el.innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+                    i++;
+                    setTimeout(type, 60);
+                } else if (callback) callback();
+            }
+            type();
+        }
+
+        function finalForgive() {
+            vibrate([100, 50, 100, 50, 200]);
+            explodeHearts();
+            document.getElementById('finalPart').style.display = 'block';
+            document.querySelector('#page8 .btn-group').style.display = 'none';
+        }
+
+        function openGift() {
+            const box = document.querySelector('.gift-box');
+            box.classList.add('open');
+            vibrate(200);
+            setTimeout(() => {
+                box.style.display = 'none';
+                document.getElementById('giftText').style.display = 'block';
+                document.getElementById('my love.mp03').play();
+            }, 500);
+        }
+    </script>
+</body>
+</html>
